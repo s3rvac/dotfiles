@@ -40,6 +40,13 @@ claude_bin="$HOME/.local/bin/claude"
 command -v bwrap >/dev/null || die "bwrap not found in PATH"
 [[ -x $claude_bin ]] || die "claude not found or not executable: $claude_bin"
 
+# `claude update` needs to run directly, outside of the sandbox. Otherwise, it
+# will only update claude inside the sandbox, which is useless.
+if [[ "${1:-}" == "update" ]]; then
+	echo "--> Running 'claude update' directly, outside of bwrap..." >&2
+	exec "$claude_bin" "$@"
+fi
+
 # Only run from inside one of these directories (add more as needed). The
 # working directory gets mounted read-write, and a mount of an arbitrary
 # directory could expose (or override the protections of) the rest of the home
