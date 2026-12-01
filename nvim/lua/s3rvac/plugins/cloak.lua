@@ -29,6 +29,7 @@ return {
             { "(keys?: ).+", replace = "%1" },
             { "(pins?: ).+", replace = "%1" },
             { "(secrets?: ).+", replace = "%1" },
+            { "(tokens?: ).+", replace = "%1" },
             { "(pw: ).+", replace = "%1" },
           },
         },
